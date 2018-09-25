@@ -18,6 +18,7 @@ responseValidation:
 - "res.state === 'estimate_requested'"
 variables:
   tripId: "res.tripId"
+```
 
 Following parameters are allowed:
 - `type` - determines the type of the action. Use `REST` for REST actions
