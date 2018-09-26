@@ -65,7 +65,35 @@ connected
 
 # MQTT Subscribe
 
-...
+[MQTT](https://mqtt.org) client which can subscribe to a broker an listen to incoming messages. Example:
+
+```yaml
+type: MQTT
+url: "tcp://localhost:1883"
+username: admin
+password: admin123
+durationInSec: 60
+topic: "home/temperature/kitchen"
+messageType: proto
+protoFile: "src/proto/atHome.proto"
+protoClass: Home
+expectedNumberOfMessages: 1
+messageFilter:
+- "msg.user.userId === 'uuid1123'"
+```
+
+Following attributes can be used here:
+- `type`: use MQTT here
+- `url`: broker address where to connect to
+- `username`: (optional) username if connection requires authentication
+- `password`: (optional) password if connection requires authentication
+- `durationInSec`: since it's an asynchronous action, you have to define how long the subscription should be active. The client closes the connection after that time and will no longer receive messages.
+- `topic`: [mqtt topic](https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices) where to subscribe to
+- `messageType`: encoding type of the incoming messages - must be one of [`json`, `proto`]
+- `protoFile`: (optional) if `messageType` was set to `proto`, all incoming messages will be decoded using the schema defined in the .proto file where this path directs to
+- `protoClass`: (optional) main message type needed for the decoding of `proto` messages
+- `expectedNumberOfMessages`: (optional) if set, incoming messages will be counted and the actual number of received messages will be compared to this expectation and if they are unequal, the scenario will fail
+- `messageFilter`: (optional) list of evaluations which will be applied to incoming messages before counting them. Only messages which pass the evaluation will be counted & logged. If not set, ALL messages will be counted as relevant!
 
 # MQTT Publish
 
