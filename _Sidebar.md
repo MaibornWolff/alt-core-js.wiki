@@ -5,3 +5,4 @@
   * [MQTT Publish](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-publish)
 * [Scenarios](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios)
   * [Load Testing](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios#load-testing)
+* [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features)
