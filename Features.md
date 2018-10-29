@@ -30,10 +30,10 @@ actions:
       aliceId: "res.id"
   - name: activate-user
     data:
-      userId: {{{aliceId}}}
+      userId: {{aliceId}}
 ```
 
-This time, a variable `aliceId` is being created & set at runtime after successful execution of `crate-user` action. The value is going to be retrieved directly from the response (referenced ALWAYS by `res`) - assuming the payload contains an `id` field. All subsequent actions (which execute **after** `create-user`) can reference the value by `{{{aliceId}}}`. This is possible because variables will be resolved **at runtime** (e.g. when the payload of the `activate-user` action is being evaluated for the REST call). 
+This time, a variable `aliceId` is being created & set at runtime after successful execution of `crate-user` action. The value is going to be retrieved directly from the response (referenced ALWAYS by `res`) - assuming the payload contains an `id` field. All subsequent actions (which execute **after** `create-user`) can reference the value by `{{aliceId}}`. This is possible because variables will be resolved **at runtime** (e.g. when the payload of the `activate-user` action is being evaluated for the REST call). 
 
 # Response Validation
 
