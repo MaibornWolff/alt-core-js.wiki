@@ -1,8 +1,43 @@
+# Overrides
+
+When creating a [Scenario](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios), one can override the properties defined in the [Action Templates](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates) easily by just overriding the same keys:
+
+## Example 1: overriding action properties
+
+```yaml
+### /actions/create-user.yaml
+type: REST
+service: my-service
+endpoint: /users
+method: POST
+data:
+  firstname: Bill
+  lastname: Gates
+
+### /scenarios/creating-test-user.yaml
+description: ...
+actions:
+  - create-user
+    data:
+      firstname: George
+```
+
+The above scenario would execute the `create-user` action by sending following payload to `my-service/users`: 
+
+```json
+{
+  "firstname": "George",
+  "lastname": "Gates
+}
+```
+
+All properties defined in an action template can be overridden by the scenario. Moreover additional parameters can be defined in a scenario which would be added to the execution of the action (e.g. above scenario could define additional payload attributes like `age` or define own [response validation](https://github.com/MaibornWolff/alt-core-js/wiki/Features#response-validation) rules).
+
 # Variables
 
 It is possible to set variables which can be used in multiple actions. Variables have a scope of a scenario and can be set in multiple ways:
 
-## Example 1: setting variables for a scenario statically
+## Example 2: setting variables for a scenario statically
 
 ```yaml
 description: "test description"
@@ -17,7 +52,7 @@ actions:
 
 Here a variable `test-user` is being set for the scope of the whole scenario and it can be referenced in any action by `{{{test-user}}}`.
 
-## Example 2: setting variables dynamically
+## Example 3: setting variables dynamically
 
 ```yaml
 description: "test description"
@@ -39,7 +74,7 @@ This time, a variable `aliceId` is being created & set at runtime after successf
 
 For [REST actions](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#rest) it is possible to send validation rules, which should be applied on the response payload:
 
-## Example 3: applying response validation
+## Example 4: applying response validation
 
 ```yaml
 ...
