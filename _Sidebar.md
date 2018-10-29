@@ -6,5 +6,6 @@
 * [Scenarios](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios)
   * [Load Testing](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios#load-testing)
 * [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features)
+  * [Overrides](https://github.com/MaibornWolff/alt-core-js/wiki/Features#overrides)
   * [Variables](https://github.com/MaibornWolff/alt-core-js/wiki/Features#variables)
   * [Response Validation](https://github.com/MaibornWolff/alt-core-js/wiki/Features#response-validation)
