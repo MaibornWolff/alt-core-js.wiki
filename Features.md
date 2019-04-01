@@ -81,7 +81,7 @@ actions:
       timestamp: <<< Date.now() >>>
 ```
 
-It is possible to create/use variables which are `evaluated at runtime`...
+It is possible to create/use variables which are `evaluated at runtime`. Hereby all `NodeJS` statements are valid. The return type of `<<< >>>` will be `number`, while it is also possible to create `string`s with `{{{ }}}`.
 
 # Response Validation
 
