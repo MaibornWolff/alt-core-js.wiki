@@ -70,6 +70,19 @@ actions:
 
 This time, a variable `aliceId` is being created & set at runtime after successful execution of `crate-user` action. The value is going to be retrieved directly from the response (referenced ALWAYS by `res`) - assuming the payload contains an `id` field. All subsequent actions (which execute **after** `create-user`) can reference the value by `{{aliceId}}`. This is possible because variables will be resolved **at runtime** (e.g. when the payload of the `activate-user` action is being evaluated for the REST call). 
 
+## Example 4: setting evaluated variables
+
+```yaml
+description: "test description"
+actions:
+  - name: do-something
+    method: POST
+    data:
+      timestamp: <<< Date.now() >>>
+```
+
+It is possible to create/use variables which are `evaluated at runtime`...
+
 # Response Validation
 
 For [REST actions](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#rest) it is possible to send validation rules, which should be applied on the response payload:
