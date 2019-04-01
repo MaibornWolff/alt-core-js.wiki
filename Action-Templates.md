@@ -9,6 +9,8 @@ type: REST
 service: my-service
 endpoint: /api/stuff
 method: POST
+queryParameters:
+  size: 9
 headers:
   Content-Type: application/json
 data:
@@ -29,6 +31,7 @@ Following parameters are allowed:
 - `service` - host to which the HTTP request will be send. Must be listed in the [environment config](todo)
 - `endpoint` - endpoint path which should be called on the given host
 - `method` - REST method that should be executed (GET, PUT, POST, etc.)
+- `queryParameters` - params which will be appended to the url in the format: ...?key=value&key2=value2
 - `headers` - (optional) HTTP headers that should be send in the request
 - `data` - (optional) body payload that should be send with the request (will be converted to JSON format automatically)
 - `form` - (optional) form payload if necessary (content-type: `application/x-www-form-urlencoded`)
