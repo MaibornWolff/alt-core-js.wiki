@@ -22,8 +22,10 @@ data:
 responseValidation:
 - "res.id !== null"
 - "res.status === 'done'"
+- "head.location !== null"
 variables:
   userId: "res.id"
+  cookie: "head.cookie"
 ```
 
 Following parameters are allowed:
@@ -35,7 +37,7 @@ Following parameters are allowed:
 - `headers` - (optional) HTTP headers that should be send in the request
 - `data` - (optional) body payload that should be send with the request (will be converted to JSON format automatically)
 - `form` - (optional) form payload if necessary (content-type: `application/x-www-form-urlencoded`)
-- `responseValidation` - (optional) list of validation rules that should be applied to the response (variable: `res`) - if the rule evaluates to `false` the pipeline for the scenario will fail!
+- `responseValidation` - (optional) list of validation rules that should be applied to the response body (variable: `res`) or response headers (variable `head`) - if the rule evaluates to `false` the pipeline for the scenario will fail!
 - `variables` - (optional) for storing data between multiple actions of one scenario (scenario-cache)
 
 # Websocket
