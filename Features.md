@@ -101,4 +101,4 @@ actions:
 ...
 ```
 
-All rules specified under `responseValidation` will be applied to the payload coming from the REST call. The data itself can be referenced by `res` variable. If one of the rules fails, the whole action and thus the wrapping scenario will count as failed!
+All rules specified under `responseValidation` will be applied to the payload coming from the REST call. The data itself can be referenced by either `res` (response body) or `head` (response headers) variables. If one of the rules fails, the whole action and thus the wrapping scenario will count as failed!
