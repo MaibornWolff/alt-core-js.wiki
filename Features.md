@@ -102,3 +102,41 @@ actions:
 ```
 
 All rules specified under `responseValidation` will be applied to the payload coming from the REST call. The data itself can be referenced by either `res` (response body) or `head` (response headers) variables. If one of the rules fails, the whole action and thus the wrapping scenario will count as failed!
+
+# Flow control
+
+When invoking a scenario, all defined action are being executed in natural order (top to bottom). There are however multiple features which help to control that execution flow:
+
+## Imports
+
+If the setup stage for the test needs multiple actions, it's far more simple to define such actions in a separate scenario, which can be *imported* in different test scenarios:
+> s0-before.yaml
+```yaml
+description: "test prepararation"
+actions:
+  - name: before-test
+    method: POST
+```
+> s26-test-something.yaml
+```yaml
+description: "test X"
+import:
+  - s0-before
+actions:
+  - name: test-something
+    method: POST
+    data:
+      ...
+```
+
+Now, the actual test file can shrink and we only have to concentrate on the business logic of the test. All the setup (creating user, authenticating, etc.) can now be put into single scenario and be reused in multiple different tests.
+
+If we want to reuse scenarios in the `tearDown` phase, we can use *after* in the same way as *import* - listing all scenario names that should be executed after the actual test actions:
+```yaml
+description: "test description"
+actions:
+  - name: do-something
+  - name: do-more
+after:
+  - s0-after
+```
