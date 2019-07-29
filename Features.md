@@ -140,3 +140,19 @@ actions:
 after:
   - s0-after
 ```
+
+## Invoke On Fail
+
+Usually all actions of a scenario are executed *until* either all succeed or one failed. On failure the whole execution is being stoped and the process exits with `errorCode=1`. Sometimes however it is important to do some actions even though the test failed - e.g. delete the created user. In such cases each action has an attribute `ìnvokeEvenOnFail` which defaults to *false* but can be overridden in a scenario to force the execution of that action:
+```yaml
+description: "test description"
+actions:
+  - name: create-test-user
+    ...
+  - name: do-what-users-do
+    ...
+  - name: delete-user
+    invokeEvenOnFail: true
+    ...
+```
+Now, even when the `do-what-users-do` action fails to execute properly, the created test user will be deleted!
