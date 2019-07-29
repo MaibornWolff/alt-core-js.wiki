@@ -9,3 +9,5 @@
   * [Overrides](https://github.com/MaibornWolff/alt-core-js/wiki/Features#overrides)
   * [Variables](https://github.com/MaibornWolff/alt-core-js/wiki/Features#variables)
   * [Response Validation](https://github.com/MaibornWolff/alt-core-js/wiki/Features#response-validation)
+  * [Flow Control](https://github.com/MaibornWolff/alt-core-js/wiki/Features#flow-control)
+
