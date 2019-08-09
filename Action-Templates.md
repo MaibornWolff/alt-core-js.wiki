@@ -65,7 +65,7 @@ Following promoters are allowed:
 - `headers`: (optional) key-value parameters which will be converted into `query` params and will be attached to the server url
 - `data`: (optional) payload which will be converted into JSON message and will be send to server if successfully 
 connected
-- `expectedNumberOfMessages`: after successful connection, the WS connection will be preserved (even reconnections are handled) until the end of the whole scenario and the action will listen to incoming messages and count (uniquely) those which meet the filter criteria defined in `messageFilter` parameter. At the end of the scenario, it will compare the counted number with this param and log `ERROR` if the expected number is not equal to it
+- `expectedNumberOfMessages`: after successful connection, the WS connection will be preserved (even reconnections are handled) until the end of the whole scenario and the action will listen to incoming messages and count (uniquely) those which meet the filter criteria defined in `messageFilter` parameter. At the end of the scenario, it will compare the counted number with this param and log `ERROR` if the expected number is not equal to it. This will be changed in the future that the action fails if the number of messages is not equal.
 - `messageFilter`: (optional) list of filter criteria which should be met when accepting the incoming WS messages. All list elements are `OR`-combined. If no filter is defined, all messages will be accepted / counted.
 
 # MQTT Subscribe
@@ -97,7 +97,7 @@ Following attributes can be used here:
 - `messageType`: encoding type of the incoming messages - must be one of [`json`, `proto`]
 - `protoFile`: (optional) if `messageType` was set to `proto`, all incoming messages will be decoded using the schema defined in the .proto file where this path directs to
 - `protoClass`: (optional) main message type needed for the decoding of `proto` messages
-- `expectedNumberOfMessages`: (optional) if set, incoming messages will be counted and the actual number of received messages will be compared to this expectation and if they are unequal, the scenario will fail
+- `expectedNumberOfMessages`: (optional) if set, incoming messages will be counted and the actual number of received messages will be compared to this expectation and if they are unequal a log message is printed. Currently the scenario does fail. This might be changes in the future.
 - `messageFilter`: (optional) list of evaluations which will be applied to incoming messages before counting them. Only messages which pass the evaluation will be counted & logged. If not set, ALL messages will be counted as relevant!
 
 # MQTT Publish
