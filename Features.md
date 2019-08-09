@@ -143,7 +143,7 @@ after:
 
 ## Invoke On Fail
 
-Usually all actions of a scenario are executed *until* either all succeed or one failed. On failure the whole execution is being stoped and the process exits with `errorCode=1`. Sometimes however it is important to do some actions even though the test failed - e.g. delete the created user. In such cases each action has an attribute `ìnvokeEvenOnFail` which defaults to *false* but can be overridden in a scenario to force the execution of that action:
+Usually all actions of a scenario are executed *until* either all succeed or one failed. On failure the whole execution is being stopped and the process exits with `errorCode=1`. Sometimes however it is important to do some actions even though the test failed - e.g. delete the created user. In such cases each action has an attribute `ìnvokeEvenOnFail` which defaults to *false* but can be overridden in a scenario to force the execution of that action:
 ```yaml
 description: "test description"
 actions:
@@ -156,3 +156,23 @@ actions:
     ...
 ```
 Now, even when the `do-what-users-do` action fails to execute properly, the created test user will be deleted!
+
+## Allow failure
+
+Usually if an action fails the process exits with `errorCode=1`. With the flag allowFailure an action can be marked that a failure of this particular action does not contribute to the error code of the process. The flag is optional and defaults to `false`.
+```yaml
+description: "test description"
+actions:
+  - name: create-test-user
+    ...
+  - name: do-what-users-do
+    ...
+  - name: delete-user
+    ...
+  - name: cleanup-user
+    invokeEvenOnFail: true
+    allowFailure: true
+    ...
+```
+The `cleanup-user` action is always invoked because of the `invokeEvenOnFail` flag to ensure that the user has been deleted at the end of the scenario even if e.g. the `do-what-users-do` action did fail.
+However if all actions succeed the user has already been deleted and the `cleanup-user` action will fail. To prevent the scenario from also failing the `allowFailure` flag is used.
