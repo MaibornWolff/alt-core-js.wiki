@@ -1,4 +1,4 @@
-Action templates define unique steps which can then be reused and combined to form scenarios. Depending on the type of the action, different parameters may be provided. All parameters provided in the template can be _overridden_ in the scenario definition. Moreover, templates provide various handy features, which can be found in the [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features) section.
+Action templates define unique steps which can then be reused and combined to form scenarios. Depending on the type of the action, different parameters may be provided. All parameters provided in the template can be [_overridden_](https://github.com/MaibornWolff/alt-core-js/wiki/Features#overrides) in the scenario definition. Moreover, templates provide various handy features, which can be found in the [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features) section.
 
 All action types have a common set of parameters and additional parameters which are specific to ech action type.
 
