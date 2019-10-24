@@ -1,4 +1,4 @@
-Action templates define unique steps which can then be reused and combined into bigger scenarios. Depending on the `type` of the action (REST, Timer, MQTT, etc.), different parameters may be defined. All parameters defined in the template can be `overridden` in the scenario configuration! Moreover templates provide various handy features, which can be found in the [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features) section.
+Action templates define unique steps which can then be reused and combined into bigger scenarios. Depending on the type of the action, different parameters may be defined. All parameters defined in the template can be `overridden` in the scenario configuration! Moreover templates provide various handy features, which can be found in the [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features) section.
 
 All action template types have a common set of parameters and additional parameters which are specific to ech action template type.
 
