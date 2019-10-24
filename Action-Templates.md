@@ -33,9 +33,9 @@ data:
     latitude: 11.11
     longitude: 22.22
 responseValidation:
-- "res.id !== null"
-- "res.status === 'done'"
-- "head.location !== null"
+  - "res.id !== null"
+  - "res.status === 'done'"
+  - "head.location !== null"
 variables:
   userId: "res.id"
   cookie: "head.cookie"
