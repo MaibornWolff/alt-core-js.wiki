@@ -141,8 +141,8 @@ password: bar
 expectedNumberOfMessages: 2
 messageFilter:
   - "msg.id === 1234"
-## Description of available fields
 ```
+## Description of available fields
 | field                      | description                                                                                                                                                                                                                   | required | default |
   | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
   | `type`                     | Determines the type of the action. Use `AMQP_LISTEN` for `AMQP_LISTEN` actions                                                                                                                                                | yes      |
