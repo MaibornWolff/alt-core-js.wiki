@@ -130,19 +130,19 @@ Following promoters are allowed:
 # AMQP Listen
 
 AMQP client which can can consume messages from a given exchange for a given routing key on a queue (which it potentially creates itself). Similar to WebSocket actions, the AMQP listen action runs until the end of the whole scenario and the success of the action is determined by counting the number of received messages which conform to one of several given filters. The action definition looks as follows: 
-  ```yaml
-  type: AMQP_LISTEN
-  broker: amqp://some.url 
-  exchange: myExchange
-  queue: testQueue;
-  routingKey: someRoutingKey
-  username: foo # optional
-  password: bar # optional
-  expectedNumberOfMessages: 2
-  messageFilter: # optional
-    - "msg.id === 1234"
-  ```
-  | field                      | description                                                                                                                                                                                                                   | required | default |
+```yaml
+type: AMQP_LISTEN
+broker: amqp://some.url 
+exchange: myExchange
+queue: testQueue;
+routingKey: someRoutingKey
+username: foo
+password: bar
+expectedNumberOfMessages: 2
+messageFilter:
+  - "msg.id === 1234"
+```
+| field                      | description                                                                                                                                                                                                                   | required | default |
   | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
   | `type`                     | Determines the type of the action. Use `AMQP_LISTEN` for `AMQP_LISTEN` actions                                                                                                                                                | yes      |
   | `broker`                   | The address of the broker. Both amqp and amqps are supported. Alternatively, this can be a name defined in the environment configuration, similar to how the service field works for REST and WebSocket actions.              | yes      |
