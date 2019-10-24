@@ -126,3 +126,5 @@ Following promoters are allowed:
 - `data`: payload which will be converted into either JSON or [protobuf](https://developers.google.com/protocol-buffers) - depending on the `proto*` parameters
 - `protoFile`: (optional) path to the protobuf schema needed for encoding the `data` structure. If not existing, `data` will be encoded as JSON
 - `protoClass`: (optional) outer / main class from the `protoFile` definition, which will be used for encoding
+
+# AMQP Listen
