@@ -3,6 +3,7 @@
   * [Websocket](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#websocket)
   * [MQTT Subscribe](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-subscribe)
   * [MQTT Publish](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-publish)
+  * [AMQP Listen](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#amqp-listen)
 * [Scenarios](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios)
   * [Load Testing](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios#load-testing)
 * [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features)
