@@ -41,6 +41,8 @@ variables:
   cookie: "head.cookie"
 ```
 
+### Description of available parameters
+
 Following parameters are allowed:
 - `type` - determines the type of the action. Use `REST` for REST actions
 - `service` - host to which the HTTP request will be send. Must be listed in the [environment config](todo)
