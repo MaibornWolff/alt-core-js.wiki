@@ -128,3 +128,28 @@ Following promoters are allowed:
 - `protoClass`: (optional) outer / main class from the `protoFile` definition, which will be used for encoding
 
 # AMQP Listen
+
+AMQP client which can can consume messages from a given exchange for a given routing key on a queue (which it potentially creates itself). Similar to WebSocket actions, the AMQP listen action runs until the end of the whole scenario and the success of the action is determined by counting the number of received messages which conform to one of several given filters. The action definition looks as follows: 
+  ```yaml
+  type: AMQP_LISTEN
+  broker: amqp://some.url 
+  exchange: myExchange
+  queue: testQueue;
+  routingKey: someRoutingKey
+  username: foo # optional
+  password: bar # optional
+  expectedNumberOfMessages: 2
+  messageFilter: # optional
+    - "msg.id === 1234"
+  ```
+  | field                      | description                                                                                                                                                                                                                   | required | default |
+  | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
+  | `type`                     | Determines the type of the action. Use `AMQP_LISTEN` for `AMQP_LISTEN` actions                                                                                                                                                | yes      |
+  | `broker`                   | The address of the broker. Both amqp and amqps are supported. Alternatively, this can be a name defined in the environment configuration, similar to how the service field works for REST and WebSocket actions.              | yes      |
+  | `exchange`                 | The exchange from which to receive messages.                                                                                                                                                                                  | yes      |
+  | `queue`                    | The queue from which to consume messages. It is assumed to be an auto deleteable queue and if it does not exist yet, it will be created. If the queue already exists with a non matching configuration, the action will fail. | yes      |
+  | `routingKey`               | The routing key to use to bind the queue to the exchange.                                                                                                                                                                     | yes      |
+  | `username`                 | The username to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
+  | `password`                 | The password to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
+  | `expectedNumberOfMessages` | The number of messages that is expected to be received.                                                                                                                                                                       | yes      |
+  | `messageFilter`            | A list of filters which define which messages are considered for `expectedNumberOfMessages`. A message is considered if it matches one of the given filters. If no filter is given, all messages are considered.              | no       | []      |
