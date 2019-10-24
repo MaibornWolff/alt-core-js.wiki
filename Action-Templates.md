@@ -2,7 +2,7 @@ Action templates define unique steps which can then be reused and combined into 
 
 All action types have a common set of parameters and additional parameters which are specific to ech action type.
 
-# Description of common parameters 
+### Description of common parameters 
 
 | parameter          | description                                                                                                                                                | required | default                 |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------- |
