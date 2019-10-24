@@ -1,8 +1,8 @@
 Action templates define unique steps which can then be reused and combined into bigger scenarios. Depending on the type of the action, different parameters may be defined. All parameters defined in the template can be `overridden` in the scenario configuration! Moreover templates provide various handy features, which can be found in the [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features) section.
 
-All action template types have a common set of parameters and additional parameters which are specific to ech action template type.
+All action types have a common set of parameters and additional parameters which are specific to ech action type.
 
-## Description of common parameters 
+# Description of common parameters 
 
 | parameter          | description                                                                                                                                                | required | default                 |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------- |
@@ -11,7 +11,9 @@ All action template types have a common set of parameters and additional paramet
 | `invokeEvenOnFail` | Controls whether or not the action should be invoked even if other actons of the same scenario have already failed. Possible values are `true` and `false` | no       | `false`                 |
 | `allowFailure`     | Controls whether or not a failure of this action should be considered a failure of the whole scenario.                                                     | no       | `false`                 |
 
-# REST
+# Action Types
+
+## REST
 
 A REST action is basically a (synchronous) HTTP call to given endpoint. Example:
 
@@ -51,9 +53,9 @@ Following parameters are allowed:
 - `responseValidation` - (optional) list of validation rules that should be applied to the response body (variable: `res`) or response headers (variable `head`) - if the rule evaluates to `false` the pipeline for the scenario will fail!
 - `variables` - (optional) for storing data between multiple actions of one scenario (scenario-cache)
 
-# Websocket
+## WebSocket
 
-Simple WS client publishing an optional message on connect and listening to incoming messages. Example:
+Simple WebSocket client publishing an optional message on connect and listening to incoming messages. Example:
 
 ```yaml
 type: WEBSOCKET
@@ -79,7 +81,7 @@ connected
 - `expectedNumberOfMessages`: after successful connection, the WS connection will be preserved (even reconnections are handled) until the end of the whole scenario and the action will listen to incoming messages and count (uniquely) those which meet the filter criteria defined in `messageFilter` parameter. At the end of the scenario, it will compare the counted number with this param and log `ERROR` if the expected number is not equal to it. This will be changed in the future that the action fails if the number of messages is not equal.
 - `messageFilter`: (optional) list of filter criteria which should be met when accepting the incoming WS messages. All list elements are `OR`-combined. If no filter is defined, all messages will be accepted / counted.
 
-# MQTT Subscribe
+## MQTT Subscribe
 
 [MQTT](https://mqtt.org) client which can subscribe to a broker an listen to incoming messages. Example:
 
@@ -111,7 +113,7 @@ Following attributes can be used here:
 - `expectedNumberOfMessages`: (optional) if set, incoming messages will be counted and the actual number of received messages will be compared to this expectation and if they are unequal a log message is printed. Currently the scenario does fail. This might be changes in the future.
 - `messageFilter`: (optional) list of evaluations which will be applied to incoming messages before counting them. Only messages which pass the evaluation will be counted & logged. If not set, ALL messages will be counted as relevant!
 
-# MQTT Publish
+## MQTT Publish
 
 [MQTT](https://mqtt.org) client which can publish a defined message to the broker and finish afterwards. Example:
 
@@ -128,7 +130,7 @@ protoFile: "src/proto/atHome.proto"
 protoClass: Home
 ```
 
-Following promoters are allowed:
+Following parameters are allowed:
 - `type`: use MQTT_PUBLISH here
 - `url`: absolute connection url to the MQTT broker
 - `username`: (optional) username if connection requires authentication
@@ -138,7 +140,7 @@ Following promoters are allowed:
 - `protoFile`: (optional) path to the protobuf schema needed for encoding the `data` structure. If not existing, `data` will be encoded as JSON
 - `protoClass`: (optional) outer / main class from the `protoFile` definition, which will be used for encoding
 
-# AMQP Listen
+## AMQP Listen
 
 AMQP client which can can consume messages from a given exchange for a given routing key on a queue (which it potentially creates itself). Similar to WebSocket actions, the AMQP listen action runs until the end of the whole scenario and the success of the action is determined by counting the number of received messages which conform to one of several given filters. The action definition looks as follows: 
 ```yaml
@@ -153,15 +155,15 @@ expectedNumberOfMessages: 2
 messageFilter:
   - "msg.id === 1234"
 ```
-## Description of available fields
-| field                      | description                                                                                                                                                                                                                   | required | default |
-  | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
-  | `type`                     | Determines the type of the action. Use `AMQP_LISTEN` for `AMQP_LISTEN` actions                                                                                                                                                | yes      |
-  | `broker`                   | The address of the broker. Both amqp and amqps are supported. Alternatively, this can be a name defined in the environment configuration, similar to how the service field works for REST and WebSocket actions.              | yes      |
-  | `exchange`                 | The exchange from which to receive messages.                                                                                                                                                                                  | yes      |
-  | `queue`                    | The queue from which to consume messages. It is assumed to be an auto deleteable queue and if it does not exist yet, it will be created. If the queue already exists with a non matching configuration, the action will fail. | yes      |
-  | `routingKey`               | The routing key to use to bind the queue to the exchange.                                                                                                                                                                     | yes      |
-  | `username`                 | The username to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
-  | `password`                 | The password to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
-  | `expectedNumberOfMessages` | The number of messages that is expected to be received.                                                                                                                                                                       | yes      |
-  | `messageFilter`            | A list of filters which define which messages are considered for `expectedNumberOfMessages`. A message is considered if it matches one of the given filters. If no filter is given, all messages are considered.              | no       | []      |
+### Description of available parameters
+| parameter                  | description                                                                                                                                                                                                                   | required | default |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
+| `type`                     | Determines the type of the action. Use `AMQP_LISTEN` for `AMQP_LISTEN` actions                                                                                                                                                | yes      |
+| `broker`                   | The address of the broker. Both amqp and amqps are supported. Alternatively, this can be a name defined in the environment configuration, similar to how the service field works for REST and WebSocket actions.              | yes      |
+| `exchange`                 | The exchange from which to receive messages.                                                                                                                                                                                  | yes      |
+| `queue`                    | The queue from which to consume messages. It is assumed to be an auto deleteable queue and if it does not exist yet, it will be created. If the queue already exists with a non matching configuration, the action will fail. | yes      |
+| `routingKey`               | The routing key to use to bind the queue to the exchange.                                                                                                                                                                     | yes      |
+| `username`                 | The username to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
+| `password`                 | The password to use for authenticating with the broker. This field is optional.                                                                                                                                               | no       | ""      |
+| `expectedNumberOfMessages` | The number of messages that is expected to be received.                                                                                                                                                                       | yes      |
+| `messageFilter`            | A list of filters which define which messages are considered for `expectedNumberOfMessages`. A message is considered if it matches one of the given filters. If no filter is given, all messages are considered.              | no       | []      |
