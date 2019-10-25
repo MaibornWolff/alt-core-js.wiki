@@ -50,7 +50,7 @@ actions:
       userId: {{test-user}}
 ```
 
-Here a variable `test-user` is being set for the scope of the whole scenario and it can be referenced in any action by `{{{test-user}}}`.
+Here a variable `test-user` is being set for the scope of the whole scenario and it can be referenced in any action by `{{test-user}}`.
 
 ## Example 3: setting variables dynamically
 
