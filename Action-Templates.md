@@ -15,7 +15,7 @@ All action types have a common set of parameters and additional parameters which
 
 ## REST
 
-A REST action is a (synchronous) HTTP call to a given endpoint. It provides functionality to validate the reponse and create variables based on the response. Here is an example of the action definition:
+A REST action is a (synchronous) HTTP call to a given endpoint. It provides functionality to validate the reponse and create variables based on the response. A validation failure is considered a failure of the action. Here is an example of the action definition:
 
 ```yaml
 type: REST
