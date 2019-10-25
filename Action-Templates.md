@@ -8,7 +8,7 @@ All action types have a common set of parameters and additional parameters which
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------- |
 | `type`             | The type of the action. Possible values are `REST`, `WEBSOCKET`, `TIMER`, `MQTT`, `MQTT_PUBLISH` and `AMQP_LISTEN`.                                        | yes      |                         |
 | `description`      | A description for the action which is used in the log output to give additional context.                                                                   | no       | Name of the action file |
-| `invokeEvenOnFail` | Controls whether or not the action should be invoked even if other actons of the same scenario have already failed. Possible values are `true` and `false` | no       | `false`                 |
+| `invokeEvenOnFail` | Controls whether or not the action should be invoked even if other actons of the same scenario have already failed. Possible values are `true` and `false`. | no       | `false`                 |
 | `allowFailure`     | Controls whether or not a failure of this action should be considered a failure of the whole scenario.                                                     | no       | `false`                 |
 
 # Action Types
