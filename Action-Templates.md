@@ -174,3 +174,26 @@ messageFilter:
 | `password`                 | The password to use for authenticating with the broker. This field is optional.                                                                                                                                                                                                                                                            | no       | ""      | yes                         |
 | `expectedNumberOfMessages` | The number of messages that is expected to be received.                                                                                                                                                                                                                                                                                    | yes      |         | no                          |
 | `messageFilter`            | A list of filters which define which messages are considered for `expectedNumberOfMessages`. The filters need to be provided as JavaScript expressions. The message can be accessed by the `msg` variable. A message is considered if and only if it matches one of the given filters. If no filter is given, all messages are considered. | no       |         | yes                         |
+
+## Node.js
+
+An action which can evaluate arbitrary Node.js code and assign the result to
+variables. The given code is able to access variables with the usual
+`{{nameOfTheVariable}}` syntax. In contrast to other situations where variable
+injection can be used, this is _not_ a simple string replacement but the actual
+variables can be accessed. This means you can correctly work with data that does
+not nicely convert to strings implicitly, e.g. `Buffer`s. The action definition
+looks as follows:
+```yaml
+type: NODE_JS
+variables:
+  foo: '"bar"' # foo will be assigned the string "bar"
+  baz: '{{someVar}} + 42' # baz will be assigned the result of adding 42 to the variable someVar
+  anotherVar: 'const { URL } = require("url"); new URL("http://this.is.a.test")' # anotherVar will be asigned an URL object pointing to "http://this.is.a.test"
+```
+### Description of specific parameters
+
+| parameter   | description                                                                                                                                                        | required | default | variable injection |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- | ------------------ |
+| `type`      | The type of the action. Use `NODE_JS` for `NODE_JS` actions.                                                                                                       | yes      |         | no                 |
+| `variables` | A map of variables and the expressions to evaluate and assign to them. If one of the given expressions is syntactically incorrect or throws, the action will fail. | no       | {}      | yes                |
