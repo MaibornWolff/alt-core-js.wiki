@@ -1,6 +1,6 @@
 * [Action Templates](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates)
   * [REST](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#rest)
-  * [Websocket](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#websocket)
+  * [WebSocket](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#websocket)
   * [MQTT Subscribe](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-subscribe)
   * [MQTT Publish](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-publish)
   * [AMQP Listen](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#amqp-listen)
