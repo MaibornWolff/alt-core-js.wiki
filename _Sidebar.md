@@ -5,6 +5,7 @@
   * [MQTT Publish](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#mqtt-publish)
   * [AMQP Listen](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#amqp-listen)
   * [Node.js](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#nodejs)
+  * [Timer](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#timer)
 * [Scenarios](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios)
   * [Load Testing](https://github.com/MaibornWolff/alt-core-js/wiki/Scenarios#load-testing)
 * [Features](https://github.com/MaibornWolff/alt-core-js/wiki/Features)
