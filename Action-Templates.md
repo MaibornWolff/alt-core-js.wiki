@@ -203,3 +203,18 @@ variables:
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- | ------------------ |
 | `type`      | The type of the action. Use `NODE_JS` for `NODE_JS` actions.                                                                                                       | yes      |         | no                 |
 | `variables` | A map of variables and the expressions to evaluate and assign to them. If one of the given expressions is syntactically incorrect or throws, the action will fail. | no       | {}      | yes                |
+
+## Timer
+
+Use the timer action to make the framework sleep for a specific amount of time.
+Example:
+```yaml
+type: TIMER
+durationInSec: 5
+```
+
+### Description of specific parameters
+| parameter   | description                                                                                                                                            | required | default|
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
+| `type`      | The type of the action. Use `TIMER` for `TIMER` actions.                                                                                                       | yes      |
+| `durationInSec`      | The amount of time to sleep for in seconds.                                                                                                       | yes      |
