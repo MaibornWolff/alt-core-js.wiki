@@ -87,7 +87,7 @@ It is possible to create/use variables which are `evaluated at runtime`. Hereby 
 
 For [REST actions](https://github.com/MaibornWolff/alt-core-js/wiki/Action-Templates#rest) it is possible to send validation rules, which should be applied on the response payload:
 
-## Example 1: applying response validation
+## Example 5: applying response validation
 
 ```yaml
 ...
