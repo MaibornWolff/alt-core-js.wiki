@@ -113,6 +113,7 @@ messageFilter:
 Following attributes can be used here:
 - `type`: use MQTT here
 - `url`: broker address where to connect to
+- `allowInsecure`: (optional) allows insecure SSL traffic if enabled. 
 - `username`: (optional) username if connection requires authentication
 - `password`: (optional) password if connection requires authentication
 - `durationInSec`: since it's an asynchronous action, you have to define how long the subscription should be active. The client closes the connection after that time and will no longer receive messages.
@@ -144,6 +145,7 @@ protoClass: Home
 Following parameters are allowed:
 - `type`: use MQTT_PUBLISH here
 - `url`: absolute connection url to the MQTT broker
+- `allowInsecure`: (optional) allows insecure SSL traffic if enabled. 
 - `username`: (optional) username if connection requires authentication
 - `password`: (optional) password if connection requires authentication
 - `topic`: topic where the message should be posted after successful connection
